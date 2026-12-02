@@ -6,7 +6,7 @@
   <title>Calculadora da Reforma Tributária — Regime Regular (RTC / LC 214/2025)</title>
   <meta name="description" content="Calculadora completa da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular, de acordo com o repositório oficial Receita Federal / SERPRO.">
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -18,11 +18,7 @@
     <div class="header-container">
       <div class="brand-wrapper">
         <div class="brand-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
+          <img src="logo.svg" alt="" width="36" height="36">
         </div>
         <div>
           <div class="brand-title">
@@ -434,7 +430,7 @@
         <div class="code-wrapper">
           <div class="code-header">
             <span>infNFe &gt; det &gt; imposto &gt; IBSCBS e total</span>
-            <span id="xml-status-badge" style="color:#10b981; font-weight:600;">Sincronizado</span>
+            <span id="xml-status-badge" style="color:#067a54; font-weight:600;">Sincronizado</span>
           </div>
           <pre class="code-block" id="xml-output"></pre>
         </div>
@@ -590,7 +586,7 @@
 
           <div class="grid-2">
             <div class="card" style="margin-bottom:0; background: var(--bg-subtle);">
-              <h4 style="margin-bottom:0.75rem; color:var(--primary);">Configuração da Conexão</h4>
+              <h4 style="margin-bottom:0.75rem; color:var(--navy);">Configuração da Conexão</h4>
               <div class="form-group">
                 <label class="form-label">URL Base da API</label>
                 <input type="text" class="form-control" id="api-base-url" value="http://localhost:8080/api/calculadora">
@@ -608,7 +604,7 @@
             </div>
 
             <div class="card" style="margin-bottom:0; background: var(--bg-subtle);">
-              <h4 style="margin-bottom:0.75rem; color:var(--primary);">Como Executar o Backend Java Oficial</h4>
+              <h4 style="margin-bottom:0.75rem; color:var(--navy);">Como Executar o Backend Java Oficial</h4>
               <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
                 Para quem deseja subir a API do repositório <code>silvioalbqrq/calculadora-rtc-regime-regular</code>:
               </p>
@@ -624,7 +620,7 @@
           </div>
 
           <div style="margin-top: 1.5rem;">
-            <h4 style="margin-bottom: 0.5rem; color:var(--primary);">JSON da Operação Atual (Payload REST Oficial)</h4>
+            <h4 style="margin-bottom: 0.5rem; color:var(--navy);">JSON da Operação Atual (Payload REST Oficial)</h4>
             <div class="code-wrapper">
               <div class="code-header">
                 <span>operacao.json (Payload para POST /observabilidade/regime-geral)</span>

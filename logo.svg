@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Calculadora RTC">
+  <defs>
+    <linearGradient id="rtc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#123a6b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#rtc-bg)"/>
+
+  <!-- Calculadora -->
+  <rect x="15" y="12" width="34" height="40" rx="7" fill="#ffffff"/>
+  <rect x="20" y="17" width="24" height="8" rx="2.5" fill="#0f9f6e"/>
+
+  <!-- Teclas -->
+  <g fill="#0b1f3a">
+    <rect x="21" y="31.5" width="7" height="7" rx="1.8"/>
+    <rect x="32" y="31.5" width="7" height="7" rx="1.8"/>
+    <rect x="21" y="42.5" width="7" height="7" rx="1.8"/>
+  </g>
+
+  <!-- Selo de conferido -->
+  <circle cx="48" cy="48" r="10.5" fill="#0f9f6e" stroke="#0b1f3a" stroke-width="3.5"/>
+  <path d="M43.4 48.2 46.6 51.4 52.8 44.8" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

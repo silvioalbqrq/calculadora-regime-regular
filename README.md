@@ -25,7 +25,7 @@ index.html      Página principal (abas e formulários)
 styles.css      Estilos e design tokens
 app.js          Controlador da interface
 rtc-engine.js   Motor de cálculo fiscal (LC 214/2025)
-icone.svg       Favicon
+logo.svg        Marca e favicon
 calculadora.html  Redireciona para a página principal (links antigos)
 ```
 
