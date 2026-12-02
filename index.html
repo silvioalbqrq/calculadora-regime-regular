@@ -1,5 +1,658 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>Calculadora de CBS e IBS</title>
-<meta http-equiv="refresh" content="0; url=calculadora.html">
-<a href="calculadora.html">Abrir a calculadora de CBS e IBS</a>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora da Reforma Tributária — Regime Regular (RTC / LC 214/2025)</title>
+  <meta name="description" content="Calculadora completa da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular, de acordo com o repositório oficial Receita Federal / SERPRO.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header Principal -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            Calculadora RTC — Regime Regular
+            <span class="badge-official">LC 214/2025</span>
+          </div>
+          <div class="brand-subtitle">
+            CBS • IBS (Estadual & Municipal) • Imposto Seletivo (IS) • Base Unificada
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary btn-sm" id="btn-carregar-exemplo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Carregar Exemplo Oficial
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-exportar-json">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Exportar JSON
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegação por Abas -->
+  <nav class="tabs-nav">
+    <div class="largura">
+      <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab-calculadora">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
+          Calculadora Regime Regular
+        </button>
+        <button class="tab-btn" data-tab="tab-base-unificada">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Base de Cálculo Unificada (NF-e/NFC-e)
+        </button>
+        <button class="tab-btn" data-tab="tab-xml">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          Gerador de XML Fiscal
+        </button>
+        <button class="tab-btn" data-tab="tab-tabelas">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>
+          Tabelas & Consultas RTC
+        </button>
+        <button class="tab-btn" data-tab="tab-api">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Integração com API Serpro
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo Principal -->
+  <main class="main-content">
+
+    <!-- ========================================== -->
+    <!-- ABA 1: CALCULADORA REGIME REGULAR -->
+    <!-- ========================================== -->
+    <div id="tab-calculadora" class="tab-pane active">
+
+      <!-- KPIs dos Totais Apurados -->
+      <div class="kpi-container">
+        <div class="kpi-card">
+          <div class="kpi-title">Base de Cálculo Total</div>
+          <div class="kpi-value" id="kpi-vbc">R$ 0,00</div>
+          <div class="kpi-subtext">Base consolidada IBS/CBS</div>
+        </div>
+        <div class="kpi-card is">
+          <div class="kpi-title">Imposto Seletivo (IS)</div>
+          <div class="kpi-value" id="kpi-vis">R$ 0,00</div>
+          <div class="kpi-subtext">Entra na base de CBS/IBS</div>
+        </div>
+        <div class="kpi-card cbs">
+          <div class="kpi-title">CBS Federal</div>
+          <div class="kpi-value" id="kpi-vcbs">R$ 0,00</div>
+          <div class="kpi-subtext">Contribuição União</div>
+        </div>
+        <div class="kpi-card ibs-uf">
+          <div class="kpi-title">IBS Estadual (UF)</div>
+          <div class="kpi-value" id="kpi-vibs-uf">R$ 0,00</div>
+          <div class="kpi-subtext">Destino Estadual</div>
+        </div>
+        <div class="kpi-card ibs-mun">
+          <div class="kpi-title">IBS Municipal</div>
+          <div class="kpi-value" id="kpi-vibs-mun">R$ 0,00</div>
+          <div class="kpi-subtext">Destino Municipal</div>
+        </div>
+        <div class="kpi-card total">
+          <div class="kpi-title">Total da Reforma (RTC)</div>
+          <div class="kpi-value" id="kpi-vtotal">R$ 0,00</div>
+          <div class="kpi-subtext" id="kpi-percentual-total">Carga média estimada: 0.00%</div>
+        </div>
+      </div>
+
+      <!-- Configurações Globais da Operação -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Dados da Operação e Alíquotas Nominais de Referência
+            </div>
+            <div class="card-subtitle">Parâmetros geográficos e alíquotas de referência conforme o Fato Gerador (LC 214/2025)</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-replicar-aliquotas" title="Aplica as alíquotas nominais globais em todos os itens abaixo">
+            Replicar Alíquotas nos Itens
+          </button>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label class="form-label">Data do Fato Gerador</label>
+            <input type="datetime-local" class="form-control" id="op-data" value="2027-03-10T10:00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">UF de Destino</label>
+            <select class="form-control" id="op-uf">
+              <option value="RS" selected>RS - Rio Grande do Sul</option>
+              <option value="SP">SP - São Paulo</option>
+              <option value="RJ">RJ - Rio de Janeiro</option>
+              <option value="MG">MG - Minas Gerais</option>
+              <option value="PR">PR - Paraná</option>
+              <option value="SC">SC - Santa Catarina</option>
+              <option value="BA">BA - Bahia</option>
+              <option value="PE">PE - Pernambuco</option>
+              <option value="GO">GO - Goiás</option>
+              <option value="DF">DF - Distrito Federal</option>
+              <option value="AM">AM - Amazonas</option>
+              <option value="OUTRO">Outra UF</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Município (Código IBGE)</label>
+            <div style="display:flex; gap:0.5rem;">
+              <select class="form-control" id="op-municipio-select" style="flex:1;">
+                <option value="4314902">4314902 - Porto Alegre</option>
+                <option value="3550308">3550308 - São Paulo</option>
+                <option value="3304557">3304557 - Rio de Janeiro</option>
+                <option value="3106200">3106200 - Belo Horizonte</option>
+                <option value="4106902">4106902 - Curitiba</option>
+                <option value="5300108">5300108 - Brasília</option>
+                <option value="2927408">2927408 - Salvador</option>
+                <option value="2304400">2304400 - Fortaleza</option>
+                <option value="2611606">2611606 - Recife</option>
+                <option value="1302603">1302603 - Manaus</option>
+                <option value="5208707">5208707 - Goiânia</option>
+                <option value="4205407">4205407 - Florianópolis</option>
+                <option value="2704302">2704302 - Maceió</option>
+                <option value="custom">Outro (Digitar IBGE)</option>
+              </select>
+              <input type="number" class="form-control" id="op-municipio-custom" placeholder="Código IBGE" style="width:110px; display:none;" value="4314902">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo de Ente Comprador</label>
+            <select class="form-control" id="op-ente">
+              <option value="GERAL">Empresa Privada / Consumidor Geral</option>
+              <option value="UNIAO">Órgão da União (Compra Governamental)</option>
+              <option value="ESTADO">Órgão Estadual</option>
+              <option value="MUNICIPIO">Órgão Municipal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top: 0.5rem; background: var(--bg-subtle); padding: 0.85rem; border-radius: var(--radius-sm);">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Alíquota Nominal CBS (%) <small>Federal</small></label>
+            <input type="number" step="0.01" class="form-control" id="op-aliq-cbs" value="8.80">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Alíquota Nominal IBS Estadual (%) <small>UF</small></label>
+            <input type="number" step="0.01" class="form-control" id="op-aliq-ibs-uf" value="0.05">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">Alíquota Nominal IBS Municipal (%) <small>Município</small></label>
+            <input type="number" step="0.01" class="form-control" id="op-aliq-ibs-mun" value="0.05">
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Itens da Operação -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+              Itens da Operação Fiscal (Mercadorias e Serviços)
+            </div>
+            <div class="card-subtitle">Insira produtos ou serviços para cálculo automático com observância por item</div>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary btn-sm" id="btn-adicionar-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Adicionar Item
+            </button>
+            <button class="btn btn-outline-danger btn-sm" id="btn-limpar-itens">Limpar Todos</button>
+          </div>
+        </div>
+
+        <!-- Container onde os cards de itens são renderizados -->
+        <div id="itens-container"></div>
+      </div>
+
+      <!-- Tabela Sintética dos Itens Calculados -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Resumo Sintético dos Itens e Memória de Cálculo
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item / Descrição</th>
+                <th>CST</th>
+                <th>cClassTrib</th>
+                <th>Base de Cálculo</th>
+                <th>Imposto Seletivo</th>
+                <th>CBS</th>
+                <th>IBS Total</th>
+                <th>Total Tributos</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-resumo-tbody">
+              <!-- Preenchido dinamicamente via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 2: BASE DE CÁLCULO UNIFICADA -->
+    <!-- ========================================== -->
+    <div id="tab-base-unificada" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              Cálculo da Base Unificada (Artigo LC 214/2025)
+            </div>
+            <div class="card-subtitle">Determina com exatidão a Base de Cálculo do Regime Geral (RG), do Imposto Seletivo (IS) e do Simples Nacional (SN) aplicando as vigências temporais de 2026 a 2033</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-exemplo-base-unificada">Preencher Exemplo 2027</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 1.5rem;">
+          <div class="form-group">
+            <label class="form-label">Ano do Fato Gerador</label>
+            <select class="form-control" id="bu-ano">
+              <option value="2026">2026 (Período de Testes - ICMS, ISS, PIS e COFINS dedutíveis)</option>
+              <option value="2027" selected>2027 (PIS/COFINS extintos; ICMS e ISS dedutíveis; IS incide)</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029 (Início da transição ICMS/ISS para IBS)</option>
+              <option value="2030">2030</option>
+              <option value="2031">2031</option>
+              <option value="2032">2032 (Último ano com deduções de ICMS e ISS)</option>
+              <option value="2033">2033 (Vigência Plena e Definitiva da Reforma)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Modelo do Documento Fiscal</label>
+            <select class="form-control" id="bu-modelo">
+              <option value="55" selected>Modelo 55 - NF-e (Nota Fiscal Eletrônica)</option>
+              <option value="65">Modelo 65 - NFC-e (Consumidor Eletrônica)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Natureza da Operação</label>
+            <select class="form-control" id="bu-natureza">
+              <option value="BEM" selected>BEM (Mercadoria / Produto Físico)</option>
+              <option value="SERVICO">SERVIÇO</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cards de Resultado das Três Bases -->
+        <div class="kpi-container" style="margin-bottom: 1.5rem;">
+          <div class="kpi-card total">
+            <div class="kpi-title">Base Regime Geral (RG / IBS-CBS)</div>
+            <div class="kpi-value" id="bu-res-rg">R$ 0,00</div>
+            <div class="kpi-subtext">Base de apuração para CBS e IBS</div>
+          </div>
+          <div class="kpi-card is">
+            <div class="kpi-title">Base Imposto Seletivo (IS)</div>
+            <div class="kpi-value" id="bu-res-is">R$ 0,00</div>
+            <div class="kpi-subtext">Base de apuração do Seletivo</div>
+          </div>
+          <div class="kpi-card ibs-uf">
+            <div class="kpi-title">Base Simples Nacional (SN)</div>
+            <div class="kpi-value" id="bu-res-sn">R$ 0,00</div>
+            <div class="kpi-subtext">Base para sublimites do Simples</div>
+          </div>
+        </div>
+
+        <!-- Alertas de Vigência -->
+        <div id="bu-avisos-container"></div>
+
+        <!-- Componentes: Somatórios e Deduções -->
+        <div class="grid-2">
+          <!-- Coluna Somatórios (+) -->
+          <div class="card" style="margin-bottom:0; background: #fafcff; border-color: #dbeafe;">
+            <div class="card-header" style="border-bottom-color: #bfdbfe;">
+              <span class="card-title" style="color: #1e40af; font-size:1rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                Componentes de Acréscimo (+)
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Valor dos Produtos (vProd) <small>R$</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vProd" value="1000.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valor do Frete (vFrete) <small>R$</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vFrete" value="50.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Valor do Seguro (vSeg) <small>R$</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vSeg" value="20.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Outras Despesas Acessórias (vOutro) <small>R$</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vOutro" value="10.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Imposto de Importação (vII) <small>Apenas NF-e de Bem</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vII" value="0.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Imposto Seletivo (vIS) <small>Vigência 2027 a 2033</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vIS" value="30.00">
+            </div>
+          </div>
+
+          <!-- Coluna Deduções (-) -->
+          <div class="card" style="margin-bottom:0; background: #fffcfc; border-color: #fee2e2;">
+            <div class="card-header" style="border-bottom-color: #fecaca;">
+              <span class="card-title" style="color: #991b1b; font-size:1rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                Componentes de Dedução Legal (-)
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Desconto Incondicional (vDesc) <small>R$</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vDesc" value="50.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">PIS (vPIS) <small>Apenas em 2026</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vPIS" value="9.25">
+            </div>
+            <div class="form-group">
+              <label class="form-label">COFINS (vCOFINS) <small>Apenas em 2026</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vCOFINS" value="46.25">
+            </div>
+            <div class="form-group">
+              <label class="form-label">ICMS Estadual (vICMS) <small>2026 a 2032 (Bens)</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vICMS" value="180.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fundo de Combate à Pobreza (vFCP) <small>2026 a 2032</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vFCP" value="10.00">
+            </div>
+            <div class="form-group">
+              <label class="form-label">ISSQN Municipal (vISSQN) <small>2026 a 2032 (Serviços)</small></label>
+              <input type="number" step="0.01" class="form-control bu-input" id="bu-vISSQN" value="0.00">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 3: GERADOR DE XML FISCAL -->
+    <!-- ========================================== -->
+    <div id="tab-xml" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              XML Oficial da NF-e / RTC (Serpro / Receita Federal)
+            </div>
+            <div class="card-subtitle">Estrutura XML em conformidade com o schema do endpoint <code>POST /xml/generate?tipo=nfe</code></div>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary btn-sm" id="btn-copiar-xml">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copiar XML
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-baixar-xml">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Baixar .XML
+            </button>
+          </div>
+        </div>
+
+        <div class="code-wrapper">
+          <div class="code-header">
+            <span>infNFe &gt; det &gt; imposto &gt; IBSCBS e total</span>
+            <span id="xml-status-badge" style="color:#10b981; font-weight:600;">Sincronizado</span>
+          </div>
+          <pre class="code-block" id="xml-output"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 4: TABELAS & CONSULTAS RTC -->
+    <!-- ========================================== -->
+    <div id="tab-tabelas" class="tab-pane">
+
+      <!-- Cronograma da Reforma -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Cronograma e Régua de Transição da Reforma Tributária (2026–2033)
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th>Etapa e Vigência</th>
+                <th>CBS (União)</th>
+                <th>IBS (Estados e Municípios)</th>
+                <th>Tributos Antigos (PIS/COFINS/ICMS/ISS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2026</strong></td>
+                <td>Ano de Teste Operacional</td>
+                <td>Alíquota teste de 0,90% (compensável)</td>
+                <td>Alíquota teste de 0,10% (0,05% UF + 0,05% Mun.)</td>
+                <td>PIS, COFINS, ICMS e ISS continuam sendo cobrados normalmente</td>
+              </tr>
+              <tr>
+                <td><strong>2027</strong></td>
+                <td>Extinção Federal Definitiva</td>
+                <td>CBS entra em vigor integral (alíquota padrão estimada ~8,8%)</td>
+                <td>IBS estadual e municipal mantido em 0,10%</td>
+                <td>PIS e COFINS são totalmente extintos. Início do Imposto Seletivo (IS).</td>
+              </tr>
+              <tr>
+                <td><strong>2028</strong></td>
+                <td>Consolidação Federal</td>
+                <td>CBS integral e plena</td>
+                <td>IBS teste mantido</td>
+                <td>ICMS e ISS vigentes com bases ajustadas</td>
+              </tr>
+              <tr>
+                <td><strong>2029 a 2032</strong></td>
+                <td>Transição Escalonada Subnacional</td>
+                <td>CBS integral</td>
+                <td>IBS sobe gradativamente: 10% (2029), 20% (2030), 30% (2031) e 40% (2032)</td>
+                <td>ICMS e ISS são reduzidos proporcionalmente na mesma proporção</td>
+              </tr>
+              <tr>
+                <td><strong>2033 em diante</strong></td>
+                <td>Modelo Definitivo Pleno</td>
+                <td>CBS definitiva plena</td>
+                <td>IBS definitivo pleno em todo o território nacional</td>
+                <td>Extinção completa e definitiva do ICMS e do ISS</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabela de CSTs -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Código de Situação Tributária (CST) — IBS e CBS</div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:100px;">CST</th>
+                <th>Descrição Oficial</th>
+                <th>Enquadramento Típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>000</code></td><td>Tributação integral</td><td>Operações comerciais gerais do regime regular sem benefício específico</td></tr>
+              <tr><td><code>010</code></td><td>Tributação com alíquotas uniformes</td><td>Operações do FGTS e setor financeiro regulamentado</td></tr>
+              <tr><td><code>011</code></td><td>Tributação com alíquotas uniformes reduzidas</td><td>Regimes específicos com alíquotas uniformes reduzidas</td></tr>
+              <tr><td><code>200</code></td><td>Tributação com alíquotas reduzidas</td><td>Cesta Básica Nacional (100%), Saúde (60%), Educação (60%), Carnes (60%), etc.</td></tr>
+              <tr><td><code>410</code></td><td>Imunidade</td><td>Exportações, livros, templos e imunidades constitucionais</td></tr>
+              <tr><td><code>510</code></td><td>Alíquota zero</td><td>Operações com alíquota zero por lei complementar</td></tr>
+              <tr><td><code>550</code></td><td>Suspensão da exigibilidade</td><td>Remessas especiais, regimes aduaneiros suspensivos</td></tr>
+              <tr><td><code>620</code></td><td>Não incidência</td><td>Casos de não ocorrência da hipótese de incidência</td></tr>
+              <tr><td><code>810</code></td><td>Ajustes de créditos e débitos</td><td>Ajustes e regularizações de escrituração fiscal</td></tr>
+              <tr><td><code>820</code></td><td>Tributação em declaração de regime específico</td><td>Tributação em declaração de regime específico</td></tr>
+              <tr><td><code>830</code></td><td>Exclusão de base de cálculo</td><td>Exclusão de base de cálculo</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Classificações Tributárias Frequentes -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Classificações Tributárias (cClassTrib) mais Frequentes</div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:120px;">cClassTrib</th>
+                <th>CST</th>
+                <th>Redução</th>
+                <th>Descrição Oficial do Enquadramento</th>
+                <th>Base Legal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>000001</code></td><td>000</td><td>0%</td><td>Tributação integral padrão</td><td>LC 214/2025</td></tr>
+              <tr><td><code>200001</code></td><td>200</td><td>100%</td><td>Cesta Básica Nacional de Alimentos (alíquota zero / redução 100%)</td><td>Art. 128</td></tr>
+              <tr><td><code>200003</code></td><td>200</td><td>100%</td><td>Arroz da Cesta Básica Nacional (redução integral 100%)</td><td>Anexo I</td></tr>
+              <tr><td><code>200005</code></td><td>200</td><td>100%</td><td>Medicamentos essenciais da lista oficial</td><td>Art. 132</td></tr>
+              <tr><td><code>200020</code></td><td>200</td><td>60%</td><td>Serviços de saúde humana e dispositivos médicos</td><td>Art. 130</td></tr>
+              <tr><td><code>200028</code></td><td>200</td><td>60%</td><td>Serviços de educação infantil, básica e superior</td><td>Art. 129</td></tr>
+              <tr><td><code>200030</code></td><td>200</td><td>60%</td><td>Produtos agropecuários, aquícolas e florestais</td><td>Art. 135</td></tr>
+              <tr><td><code>200035</code></td><td>200</td><td>60%</td><td>Carnes bovina, suína, ovina e aves in natura</td><td>Art. 136</td></tr>
+              <tr><td><code>200040</code></td><td>200</td><td>30%</td><td>Profissionais liberais com conselho de fiscalização</td><td>Art. 140</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 5: INTEGRAÇÃO COM API SERPRO -->
+    <!-- ========================================== -->
+    <div id="tab-api" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+              Integração com o Servidor Local da API (Spring Boot)
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-testar-api">Testar Conexão com API</button>
+          </div>
+
+          <p style="margin-bottom: 1rem; color: var(--text-muted);">
+            Este site opera em <strong>modo híbrido inteligente</strong>: ele possui um motor JavaScript nativo de alta precisão que calcula tudo offline instantaneamente no seu navegador, e também oferece a possibilidade de encaminhar as requisições para a API REST Java oficial desenvolvida pelo Serpro caso ela esteja em execução local.
+          </p>
+
+          <div class="grid-2">
+            <div class="card" style="margin-bottom:0; background: var(--bg-subtle);">
+              <h4 style="margin-bottom:0.75rem; color:var(--primary);">Configuração da Conexão</h4>
+              <div class="form-group">
+                <label class="form-label">URL Base da API</label>
+                <input type="text" class="form-control" id="api-base-url" value="http://localhost:8080/api/calculadora">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Modo de Operação</label>
+                <select class="form-control" id="api-modo-operacao">
+                  <option value="offline" selected>Motor Standalone JavaScript Embutido (Offline e Instantâneo)</option>
+                  <option value="online">Encaminhar para a API Spring Boot (localhost:8080)</option>
+                </select>
+              </div>
+              <div id="api-status-box" class="alert alert-info" style="margin-top:1rem; margin-bottom:0;">
+                Modo ativo: <strong>Motor Local JavaScript</strong> (100% funcional sem necessidade de banco de dados Java).
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0; background: var(--bg-subtle);">
+              <h4 style="margin-bottom:0.75rem; color:var(--primary);">Como Executar o Backend Java Oficial</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                Para quem deseja subir a API do repositório <code>silvioalbqrq/calculadora-rtc-regime-regular</code>:
+              </p>
+              <ol style="font-size: 0.82rem; color: var(--text-main); padding-left: 1.25rem; line-height: 1.6;">
+                <li>Instale o <strong>Java 21</strong> ou superior.</li>
+                <li>Gere o banco de dados SQLite com Flyway:
+                  <br><code>mvnw.cmd flyway:migrate -Dflyway.configFiles=flyway\flyway-pro.conf</code></li>
+                <li>Inicie o Spring Boot em modo offline:
+                  <br><code>mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=offline"</code></li>
+                <li>Acesse a documentação Swagger em <code>http://localhost:8080/api/swagger-ui.html</code></li>
+              </ol>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <h4 style="margin-bottom: 0.5rem; color:var(--primary);">JSON da Operação Atual (Payload REST Oficial)</h4>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span>operacao.json (Payload para POST /observabilidade/regime-geral)</span>
+                <button class="btn btn-secondary btn-sm" id="btn-copiar-payload-json" style="padding:0.2rem 0.5rem; font-size:0.75rem;">Copiar JSON</button>
+              </div>
+              <pre class="code-block" id="json-operacao-output"></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Rodapé Institucional -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>
+        <strong>Calculadora da Reforma Tributária — Regime Regular</strong> | Implementado com base na especificação oficial do repositório <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" style="color:var(--accent);">ReceitaFederal/calculadora-rtc-regime-regular</a> (Receita Federal / Serpro)
+      </div>
+      <div>
+        Em conformidade com a <strong>Lei Complementar 214/2025</strong> • Contribuição sobre Bens e Serviços (CBS) • Imposto sobre Bens e Serviços (IBS) • Imposto Seletivo (IS)
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script da Aplicação -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
