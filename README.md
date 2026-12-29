@@ -6,7 +6,15 @@ Regular da Reforma Tributária do Consumo (LC 214/2025).
 **Acesse:** <https://silvioalbqrq.github.io/calculadora-regime-regular/>
 
 Todos os cálculos são feitos **no próprio navegador** (`rtc-engine.js`), sem backend e sem enviar
-dados a servidor. O site funciona direto no GitHub Pages.
+dados a servidor. O site funciona direto no GitHub Pages. A aba de integração permite, opcionalmente,
+testar/encaminhar para uma API RTC/Serpro local (Spring Boot) quando ela estiver em execução.
+
+**Atualizado em 29/12/2026:** padrão de 2027 com **CBS de 10,4% e IBS de 0,1%** (Resolução do
+Senado nº 61/2026), cobrança de CBS/IBS e do Imposto Seletivo só a partir de **01/03/2027**
+(tributos atuais até 28/02/2027; Simples puro sem destaque obrigatório até essa data) e tabela
+CST completa com os **18 CST** conferidos (IT 2025.002, sem mudança na v1.80), corrigindo nomes
+divergentes (510 é diferimento, não alíquota zero; 620 é tributação monofásica). Trata Imposto
+Seletivo (`ad valorem` e `ad rem`, com CST próprio).
 
 ## Recursos
 
@@ -15,7 +23,7 @@ dados a servidor. O site funciona direto no GitHub Pages.
 - Base de Cálculo Unificada (NF-e/NFC-e) com regras de vigência de 2026 a 2033.
 - Memória de cálculo detalhada por item.
 - Geração, cópia e download do XML fiscal (grupos `IBSCBS`, `gIBSUF`, `gIBSMun`, `gCBS`, `IS`).
-- Tabelas de CST/`cClassTrib`, alíquotas de referência e cronograma de transição.
+- Tabelas de CST (18 CST) e `cClassTrib` frequentes, alíquotas de 2027 e cronograma de transição.
 - Exportação em JSON, impressão/PDF e layout responsivo.
 
 ## Estrutura

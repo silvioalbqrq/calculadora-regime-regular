@@ -23,14 +23,14 @@ let operacao = {
   municipio: 4314902,
   tipoEnteGov: 'GERAL',
   aliquotasNominais: {
-    cbs: 8.80,
+    cbs: 10.40,
     ibsEstadual: 0.05,
     ibsMunicipal: 0.05
   },
   itens: []
 };
 
-// Exemplo oficial de 4 itens extraído do repositório Serpro
+// Exemplo de 4 itens baseado no repositório Serpro, com CBS de 2027 atualizada para 10,40% em 29/12/2026 (Resolução do Senado nº 61/2026)
 const ITENS_EXEMPLO_OFICIAL = [
   {
     numero: 1,
@@ -41,7 +41,7 @@ const ITENS_EXEMPLO_OFICIAL = [
     baseCalculo: 100.00,
     quantidade: 20,
     unidade: 'KG',
-    aliquotasNominais: { cbs: 8.80, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
+    aliquotasNominais: { cbs: 10.40, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
     impostoSeletivo: { ativo: false }
   },
   {
@@ -53,7 +53,7 @@ const ITENS_EXEMPLO_OFICIAL = [
     baseCalculo: 165.00,
     quantidade: 12,
     unidade: 'LT',
-    aliquotasNominais: { cbs: 8.80, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
+    aliquotasNominais: { cbs: 10.40, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
     impostoSeletivo: {
       ativo: true,
       cst: '000',
@@ -73,7 +73,7 @@ const ITENS_EXEMPLO_OFICIAL = [
     baseCalculo: 1200.00,
     quantidade: 1,
     unidade: 'UN',
-    aliquotasNominais: { cbs: 8.80, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
+    aliquotasNominais: { cbs: 10.40, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
     impostoSeletivo: { ativo: false }
   },
   {
@@ -85,7 +85,7 @@ const ITENS_EXEMPLO_OFICIAL = [
     baseCalculo: 80.00,
     quantidade: 5,
     unidade: 'KG',
-    aliquotasNominais: { cbs: 8.80, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
+    aliquotasNominais: { cbs: 10.40, ibsEstadual: 0.05, ibsMunicipal: 0.05 },
     impostoSeletivo: { ativo: false }
   }
 ];
@@ -279,11 +279,12 @@ function renderizarItens() {
             <label class="form-label">CST (IBS / CBS)</label>
             <select class="form-control" onchange="atualizarItemCampo(${item.numero}, 'cst', this.value)">
               <option value="000" ${item.cst === '000' ? 'selected' : ''}>000 - Tributação integral</option>
-              <option value="200" ${item.cst === '200' ? 'selected' : ''}>200 - Alíquotas reduzidas (ex: cesta básica, saúde)</option>
-              <option value="410" ${item.cst === '410' ? 'selected' : ''}>410 - Imunidade</option>
-              <option value="510" ${item.cst === '510' ? 'selected' : ''}>510 - Alíquota zero</option>
-              <option value="550" ${item.cst === '550' ? 'selected' : ''}>550 - Suspensão</option>
-              <option value="620" ${item.cst === '620' ? 'selected' : ''}>620 - Não incidência</option>
+              <option value="200" ${item.cst === '200' ? 'selected' : ''}>200 - Alíquota reduzida (ex: cesta básica, saúde)</option>
+              <option value="400" ${item.cst === '400' ? 'selected' : ''}>400 - Isenção</option>
+              <option value="410" ${item.cst === '410' ? 'selected' : ''}>410 - Imunidade e não incidência</option>
+              <option value="510" ${item.cst === '510' ? 'selected' : ''}>510 - Diferimento (referência; regra própria)</option>
+              <option value="550" ${item.cst === '550' ? 'selected' : ''}>550 - Suspensão (referência; regra própria)</option>
+              <option value="620" ${item.cst === '620' ? 'selected' : ''}>620 - Tributação Monofásica (referência; regra própria)</option>
             </select>
           </div>
           <div class="form-group">

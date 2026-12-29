@@ -5,18 +5,25 @@
  */
 
 export const CST_DESCRICOES = {
-  // IBS e CBS
+  // IBS e CBS — 18 CST conferidos em 29/12/2026 (IT 2025.002; sem mudança na v1.80)
   '000': 'Tributação integral',
   '010': 'Tributação com alíquotas uniformes',
   '011': 'Tributação com alíquotas uniformes reduzidas',
-  '200': 'Tributação com alíquotas reduzidas (ex: cesta básica, saúde, educação)',
-  '410': 'Imunidade',
-  '510': 'Alíquota zero',
-  '550': 'Suspensão da exigibilidade',
-  '620': 'Não incidência',
-  '810': 'Ajustes de créditos e débitos',
-  '820': 'Tributação em declaração de regime específico',
-  '830': 'Exclusão de base de cálculo',
+  '200': 'Alíquota reduzida',
+  '220': 'Alíquota fixa',
+  '221': 'Alíquota fixa proporcional',
+  '222': 'Redução de Base de Cálculo',
+  '400': 'Isenção',
+  '410': 'Imunidade e não incidência',
+  '510': 'Diferimento',
+  '515': 'Diferimento com redução de alíquota',
+  '550': 'Suspensão',
+  '620': 'Tributação Monofásica',
+  '800': 'Transferência de crédito',
+  '810': 'Ajuste de IBS na ZFM',
+  '811': 'Ajustes',
+  '820': 'Tributação em documento específico',
+  '830': 'Exclusão da Base de Cálculo',
   // Imposto Seletivo
   'IS_000': 'Tributado com Imposto Seletivo',
   'IS_100': 'Imunidade do Imposto Seletivo',
@@ -36,7 +43,7 @@ export const CLASSIFICACOES_TRIBUTARIAS = [
   { codigo: '200030', cst: '200', reducao: 60, descricao: 'Produtos agropecuários, aquícolas, pesqueiros e florestais (redução de 60%)', baseLegal: 'LC 214/2025, Art. 135' },
   { codigo: '200035', cst: '200', reducao: 60, descricao: 'Carnes bovina, suína, ovina e aves in natura (redução de 60%)', baseLegal: 'LC 214/2025, Art. 136' },
   { codigo: '200040', cst: '200', reducao: 30, descricao: 'Profissionais liberais submetidos a fiscalização de conselho (redução de 30%)', baseLegal: 'LC 214/2025, Art. 140' },
-  { codigo: '510001', cst: '510', reducao: 100, descricao: 'Regime de alíquota zero para operações específicas', baseLegal: 'LC 214/2025' }
+  { codigo: '510001', cst: '510', reducao: 0, descricao: 'Diferimento (regra própria; o motor local não apura o diferimento)', baseLegal: 'LC 214/2025' }
 ];
 
 export const MUNICIPIOS_PADRAO = [
@@ -177,7 +184,7 @@ export function calcularItemRegimeRegular(item, contextoGeral) {
   }
 
   // Alíquotas nominais do item ou herdadas da operação
-  const pCBS = Number(item.aliquotasNominais?.cbs ?? contextoGeral.aliquotasNominais?.cbs ?? 8.80);
+  const pCBS = Number(item.aliquotasNominais?.cbs ?? contextoGeral.aliquotasNominais?.cbs ?? 10.40);
   const pIBSUF = Number(item.aliquotasNominais?.ibsEstadual ?? contextoGeral.aliquotasNominais?.ibsEstadual ?? 0.05);
   const pIBSMun = Number(item.aliquotasNominais?.ibsMunicipal ?? contextoGeral.aliquotasNominais?.ibsMunicipal ?? 0.05);
 
@@ -189,7 +196,7 @@ export function calcularItemRegimeRegular(item, contextoGeral) {
   const itemConfig = CLASSIFICACOES_TRIBUTARIAS.find(c => c.codigo === cClassTrib);
   if (cst === '200') {
     pRedAliq = itemConfig ? itemConfig.reducao : (item.percentualReducao ?? 60);
-  } else if (cst === '510' || cst === '410') {
+  } else if (cst === '400' || cst === '410') {
     pRedAliq = 100;
   }
 

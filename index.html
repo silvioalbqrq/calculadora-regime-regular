@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora da Reforma Tributária — Regime Regular (RTC / LC 214/2025)</title>
-  <meta name="description" content="Calculadora completa da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular, de acordo com o repositório oficial Receita Federal / SERPRO.">
+  <meta name="description" content="Calculadora da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular. Padrão 2027: CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027. Atualizado em 29/12/2026.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
             <span class="badge-official">LC 214/2025</span>
           </div>
           <div class="brand-subtitle">
-            CBS • IBS (Estadual & Municipal) • Imposto Seletivo (IS) • Base Unificada
+            CBS • IBS (Estadual & Municipal) • Imposto Seletivo (IS) • Base Unificada • Atualizado em 29/12/2026
           </div>
         </div>
       </div>
@@ -46,6 +46,12 @@
       </div>
     </div>
   </header>
+
+  <div class="largura" style="padding-top:0.75rem;">
+    <div class="alert alert-info" role="note" style="margin-bottom:0;">
+      <strong>Atualizado em 29/12/2026:</strong> padrão de 2027 com <strong>CBS de 10,4%</strong> e <strong>IBS de 0,1%</strong> (0,05% estadual + 0,05% municipal), conforme a Resolução do Senado nº 61/2026. A cobrança de CBS/IBS e do Imposto Seletivo começa só em <strong>01/03/2027</strong>; até 28/02/2027 valem os tributos atuais e, no Simples puro, não há destaque obrigatório de IBS/CBS. Alíquotas editáveis para cenários.
+    </div>
+  </div>
 
   <!-- Navegação por Abas -->
   <nav class="tabs-nav">
@@ -190,7 +196,7 @@
         <div class="grid-3" style="margin-top: 0.5rem; background: var(--bg-subtle); padding: 0.85rem; border-radius: var(--radius-sm);">
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label">Alíquota Nominal CBS (%) <small>Federal</small></label>
-            <input type="number" step="0.01" class="form-control" id="op-aliq-cbs" value="8.80">
+            <input type="number" step="0.01" class="form-control" id="op-aliq-cbs" value="10.40">
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label class="form-label">Alíquota Nominal IBS Estadual (%) <small>UF</small></label>
@@ -472,9 +478,9 @@
               <tr>
                 <td><strong>2027</strong></td>
                 <td>Extinção Federal Definitiva</td>
-                <td>CBS entra em vigor integral (alíquota padrão estimada ~8,8%)</td>
+                <td>CBS de 10,4% em 2027 (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027; tributos atuais até 28/02/2027</td>
                 <td>IBS estadual e municipal mantido em 0,10%</td>
-                <td>PIS e COFINS são totalmente extintos. Início do Imposto Seletivo (IS).</td>
+                <td>PIS e COFINS extintos com a CBS; Imposto Seletivo a partir de 01/03/2027.</td>
               </tr>
               <tr>
                 <td><strong>2028</strong></td>
@@ -505,7 +511,8 @@
       <!-- Tabela de CSTs -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">Código de Situação Tributária (CST) — IBS e CBS</div>
+          <div class="card-title">Código de Situação Tributária (CST) — IBS e CBS (18 CST)</div>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin:0.5rem 0 0;">Tabela completa conferida em 29/12/2026 com a base CST × cClassTrib (IT 2025.002; os 18 CST seguem sem mudança na v1.80). O motor local calcula integral, redução (CST 200) e isenção/imunidade (CST 400/410); diferimento, suspensão, monofásica e demais situações aparecem como referência e exigem conferência da regra própria antes do uso fiscal.</p>
         </div>
         <div class="table-responsive">
           <table class="table">
@@ -517,17 +524,24 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><code>000</code></td><td>Tributação integral</td><td>Operações comerciais gerais do regime regular sem benefício específico</td></tr>
-              <tr><td><code>010</code></td><td>Tributação com alíquotas uniformes</td><td>Operações do FGTS e setor financeiro regulamentado</td></tr>
-              <tr><td><code>011</code></td><td>Tributação com alíquotas uniformes reduzidas</td><td>Regimes específicos com alíquotas uniformes reduzidas</td></tr>
-              <tr><td><code>200</code></td><td>Tributação com alíquotas reduzidas</td><td>Cesta Básica Nacional (100%), Saúde (60%), Educação (60%), Carnes (60%), etc.</td></tr>
-              <tr><td><code>410</code></td><td>Imunidade</td><td>Exportações, livros, templos e imunidades constitucionais</td></tr>
-              <tr><td><code>510</code></td><td>Alíquota zero</td><td>Operações com alíquota zero por lei complementar</td></tr>
-              <tr><td><code>550</code></td><td>Suspensão da exigibilidade</td><td>Remessas especiais, regimes aduaneiros suspensivos</td></tr>
-              <tr><td><code>620</code></td><td>Não incidência</td><td>Casos de não ocorrência da hipótese de incidência</td></tr>
-              <tr><td><code>810</code></td><td>Ajustes de créditos e débitos</td><td>Ajustes e regularizações de escrituração fiscal</td></tr>
-              <tr><td><code>820</code></td><td>Tributação em declaração de regime específico</td><td>Tributação em declaração de regime específico</td></tr>
-              <tr><td><code>830</code></td><td>Exclusão de base de cálculo</td><td>Exclusão de base de cálculo</td></tr>
+              <tr><td><code>000</code></td><td>Tributação integral</td><td>Operações tributadas integralmente pelo IBS e pela CBS</td></tr>
+              <tr><td><code>010</code></td><td>Tributação com alíquotas uniformes</td><td>Operações com alíquotas uniformes</td></tr>
+              <tr><td><code>011</code></td><td>Tributação com alíquotas uniformes reduzidas</td><td>Operações com alíquotas uniformes reduzidas</td></tr>
+              <tr><td><code>200</code></td><td>Alíquota reduzida</td><td>Reduções de alíquota previstas na LC 214/2025 (ex.: cesta básica, saúde, educação)</td></tr>
+              <tr><td><code>220</code></td><td>Alíquota fixa</td><td>Operações com alíquota fixa</td></tr>
+              <tr><td><code>221</code></td><td>Alíquota fixa proporcional</td><td>Operações com alíquota fixa proporcional</td></tr>
+              <tr><td><code>222</code></td><td>Redução de Base de Cálculo</td><td>Operações com redução da base de cálculo</td></tr>
+              <tr><td><code>400</code></td><td>Isenção</td><td>Operações isentas</td></tr>
+              <tr><td><code>410</code></td><td>Imunidade e não incidência</td><td>Operações imunes ou fora da incidência</td></tr>
+              <tr><td><code>510</code></td><td>Diferimento</td><td>Operações com diferimento (não é alíquota zero)</td></tr>
+              <tr><td><code>515</code></td><td>Diferimento com redução de alíquota</td><td>Diferimento combinado com redução de alíquota</td></tr>
+              <tr><td><code>550</code></td><td>Suspensão</td><td>Operações com suspensão</td></tr>
+              <tr><td><code>620</code></td><td>Tributação Monofásica</td><td>Operações em tributação monofásica (não é “não incidência”)</td></tr>
+              <tr><td><code>800</code></td><td>Transferência de crédito</td><td>Transferência de crédito</td></tr>
+              <tr><td><code>810</code></td><td>Ajuste de IBS na ZFM</td><td>Ajuste de IBS na Zona Franca de Manaus</td></tr>
+              <tr><td><code>811</code></td><td>Ajustes</td><td>Ajustes</td></tr>
+              <tr><td><code>820</code></td><td>Tributação em documento específico</td><td>Tributação declarada em documento específico</td></tr>
+              <tr><td><code>830</code></td><td>Exclusão da Base de Cálculo</td><td>Exclusão da base de cálculo</td></tr>
             </tbody>
           </table>
         </div>
@@ -643,7 +657,7 @@
         <strong>Calculadora da Reforma Tributária — Regime Regular</strong> | Implementado com base na especificação oficial do repositório <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" style="color:var(--accent);">ReceitaFederal/calculadora-rtc-regime-regular</a> (Receita Federal / Serpro)
       </div>
       <div>
-        Em conformidade com a <strong>Lei Complementar 214/2025</strong> • Contribuição sobre Bens e Serviços (CBS) • Imposto sobre Bens e Serviços (IBS) • Imposto Seletivo (IS)
+        Atualizado em 29/12/2026 • Em conformidade com a <strong>Lei Complementar 214/2025</strong> e a Resolução do Senado nº 61/2026 (CBS 10,4% + IBS 0,1% em 2027) • Contribuição sobre Bens e Serviços (CBS) • Imposto sobre Bens e Serviços (IBS) • Imposto Seletivo (IS)
       </div>
     </div>
   </footer>
