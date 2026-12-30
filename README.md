@@ -9,12 +9,17 @@ Todos os cálculos são feitos **no próprio navegador** (`rtc-engine.js`), sem 
 dados a servidor. O site funciona direto no GitHub Pages. A aba de integração permite, opcionalmente,
 testar/encaminhar para uma API RTC/Serpro local (Spring Boot) quando ela estiver em execução.
 
-**Atualizado em 29/12/2026:** padrão de 2027 com **CBS de 10,4% e IBS de 0,1%** (Resolução do
+**Atualizado em 30/12/2026:** padrão de 2027 com **CBS de 10,4% e IBS de 0,1%** (Resolução do
 Senado nº 61/2026), cobrança de CBS/IBS e do Imposto Seletivo só a partir de **01/03/2027**
 (tributos atuais até 28/02/2027; Simples puro sem destaque obrigatório até essa data) e tabela
 CST completa com os **18 CST** conferidos (IT 2025.002, sem mudança na v1.80), corrigindo nomes
 divergentes (510 é diferimento, não alíquota zero; 620 é tributação monofásica). Trata Imposto
-Seletivo (`ad valorem` e `ad rem`, com CST próprio).
+Seletivo (`ad valorem` e `ad rem`, com CST próprio). **Complemento de 30/12/2026:** pela
+Resolução CGSN nº 200/2026 (de 28/12/2026), a eficácia da opção pelo regime regular do
+IBS/CBS fica suspensa até 28/02/2027 — suspensão, de 01/01 a 28/02/2027, dos dispositivos
+de IBS/CBS das Resoluções CGSN nº 186, 190, 196 e 199/2026 —, com cobrança a partir de
+01/03/2027; o DAS de janeiro e fevereiro de 2027, no Simples, segue a tributação em vigor
+em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem parcela de IBS/CBS.
 
 ## Recursos
 
