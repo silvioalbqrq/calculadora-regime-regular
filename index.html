@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora da Reforma Tributária — Regime Regular (RTC / LC 214/2025)</title>
-  <meta name="description" content="Calculadora da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular. Padrão 2027: CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027. Atualizado em 30/12/2026.">
+  <meta name="description" content="Calculadora da Reforma Tributária do Consumo (CBS, IBS e Imposto Seletivo) para o Regime Regular. Padrão 2027: CBS 10,4% e IBS 0,1% (Resolução do Senado nº 61/2026), cobrança a partir de 01/03/2027. Atualizado em 31/12/2026.">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
             <span class="badge-official">LC 214/2025</span>
           </div>
           <div class="brand-subtitle">
-            CBS • IBS (Estadual & Municipal) • Imposto Seletivo (IS) • Base Unificada • Atualizado em 30/12/2026
+            CBS • IBS (Estadual & Municipal) • Imposto Seletivo (IS) • Base Unificada • Atualizado em 31/12/2026
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@
 
   <div class="largura" style="padding-top:0.75rem;">
     <div class="alert alert-info" role="note" style="margin-bottom:0;">
-      <strong>Atualizado em 30/12/2026:</strong> padrão de 2027 com <strong>CBS de 10,4%</strong> e <strong>IBS de 0,1%</strong> (0,05% estadual + 0,05% municipal), conforme a Resolução do Senado nº 61/2026. A cobrança de CBS/IBS e do Imposto Seletivo começa só em <strong>01/03/2027</strong>; até 28/02/2027 valem os tributos atuais e, no Simples puro, não há destaque obrigatório de IBS/CBS. Alíquotas editáveis para cenários. <strong>Complemento de 30/12/2026:</strong> pela Resolução CGSN nº 200/2026 (de 28/12/2026), a eficácia da opção pelo regime regular do IBS/CBS fica suspensa até 28/02/2027 — suspensão, de 01/01 a 28/02/2027, dos dispositivos de IBS/CBS das Resoluções CGSN nº 186, 190, 196 e 199/2026 —, com cobrança a partir de 01/03/2027; o DAS de janeiro e fevereiro de 2027, no Simples, segue a tributação em vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem parcela de IBS/CBS.
+      <strong>Atualizado em 31/12/2026:</strong> padrão de 2027 com <strong>CBS de 10,4%</strong> e <strong>IBS de 0,1%</strong> (0,05% estadual + 0,05% municipal), conforme a Resolução do Senado nº 61/2026. A cobrança de CBS/IBS e do Imposto Seletivo começa só em <strong>01/03/2027</strong>; até 28/02/2027 valem os tributos atuais e, no Simples puro, não há destaque obrigatório de IBS/CBS. Alíquotas editáveis para cenários. <strong>Complemento de 30/12/2026:</strong> pela Resolução CGSN nº 200/2026 (de 28/12/2026), a eficácia da opção pelo regime regular do IBS/CBS fica suspensa até 28/02/2027 — suspensão, de 01/01 a 28/02/2027, dos dispositivos de IBS/CBS das Resoluções CGSN nº 186, 190, 196 e 199/2026 —, com cobrança a partir de 01/03/2027; o DAS de janeiro e fevereiro de 2027, no Simples, segue a tributação em vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem parcela de IBS/CBS. <strong>Complemento de 31/12/2026:</strong> a Portaria Conjunta MF/CGIBS nº 20/2026 divulga a lista de 875 medicamentos com alíquota zero de IBS e CBS (art. 146 da LC nº 214/2025); nas classificações frequentes, medicamentos da lista usam o cClassTrib 200009 (soros e vacinas, 200053) e os demais registrados ou manipulados, o 200032, com redução de 60%. Confira o item na lista oficial pelo registro e pela destinação, não só pelo NCM.
     </div>
   </div>
 
@@ -567,7 +567,9 @@
               <tr><td><code>000001</code></td><td>000</td><td>0%</td><td>Tributação integral padrão</td><td>LC 214/2025</td></tr>
               <tr><td><code>200001</code></td><td>200</td><td>100%</td><td>Cesta Básica Nacional de Alimentos (alíquota zero / redução 100%)</td><td>Art. 128</td></tr>
               <tr><td><code>200003</code></td><td>200</td><td>100%</td><td>Arroz da Cesta Básica Nacional (redução integral 100%)</td><td>Anexo I</td></tr>
-              <tr><td><code>200005</code></td><td>200</td><td>100%</td><td>Medicamentos essenciais da lista oficial</td><td>Art. 132</td></tr>
+              <tr><td><code>200009</code></td><td>200</td><td>100%</td><td>Medicamentos registrados nas destinações do art. 146, conforme a lista oficial (Portaria Conjunta MF/CGIBS nº 20/2026, 875 itens)</td><td>Art. 146</td></tr>
+              <tr><td><code>200053</code></td><td>200</td><td>100%</td><td>Soros e vacinas registrados</td><td>Art. 146, § 1º, III</td></tr>
+              <tr><td><code>200032</code></td><td>200</td><td>60%</td><td>Demais medicamentos registrados ou manipulados</td><td>Art. 133</td></tr>
               <tr><td><code>200020</code></td><td>200</td><td>60%</td><td>Serviços de saúde humana e dispositivos médicos</td><td>Art. 130</td></tr>
               <tr><td><code>200028</code></td><td>200</td><td>60%</td><td>Serviços de educação infantil, básica e superior</td><td>Art. 129</td></tr>
               <tr><td><code>200030</code></td><td>200</td><td>60%</td><td>Produtos agropecuários, aquícolas e florestais</td><td>Art. 135</td></tr>
@@ -657,7 +659,7 @@
         <strong>Calculadora da Reforma Tributária — Regime Regular</strong> | Implementado com base na especificação oficial do repositório <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" style="color:var(--accent);">ReceitaFederal/calculadora-rtc-regime-regular</a> (Receita Federal / Serpro)
       </div>
       <div>
-        Atualizado em 30/12/2026 • Em conformidade com a <strong>Lei Complementar 214/2025</strong> e a Resolução do Senado nº 61/2026 (CBS 10,4% + IBS 0,1% em 2027) • Contribuição sobre Bens e Serviços (CBS) • Imposto sobre Bens e Serviços (IBS) • Imposto Seletivo (IS)
+        Atualizado em 31/12/2026 • Em conformidade com a <strong>Lei Complementar 214/2025</strong> e a Resolução do Senado nº 61/2026 (CBS 10,4% + IBS 0,1% em 2027) • Contribuição sobre Bens e Serviços (CBS) • Imposto sobre Bens e Serviços (IBS) • Imposto Seletivo (IS)
       </div>
     </div>
   </footer>
