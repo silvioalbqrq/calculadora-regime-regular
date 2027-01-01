@@ -42,8 +42,9 @@ export const CLASSIFICACOES_TRIBUTARIAS = [
   { codigo: '200032', cst: '200', reducao: 60, descricao: 'Demais medicamentos registrados na Anvisa ou manipulados, ressalvados os de alíquota zero', baseLegal: 'LC 214/2025, Art. 133' },
   { codigo: '200020', cst: '200', reducao: 60, descricao: 'Serviços de saúde humana e dispositivos médicos (redução de 60%)', baseLegal: 'LC 214/2025, Art. 130' },
   { codigo: '200028', cst: '200', reducao: 60, descricao: 'Serviços de educação infantil, básica, superior e profissional (redução de 60%)', baseLegal: 'LC 214/2025, Art. 129' },
-  { codigo: '200030', cst: '200', reducao: 60, descricao: 'Produtos agropecuários, aquícolas, pesqueiros e florestais (redução de 60%)', baseLegal: 'LC 214/2025, Art. 135' },
+  { codigo: '200030', cst: '200', reducao: 60, descricao: 'Dispositivos médicos do Anexo IV (redução de 60%)', baseLegal: 'LC 214/2025, Art. 131' },
   { codigo: '200035', cst: '200', reducao: 60, descricao: 'Carnes bovina, suína, ovina e aves in natura (redução de 60%)', baseLegal: 'LC 214/2025, Art. 136' },
+  { codigo: '200038', cst: '200', reducao: 60, descricao: 'Insumos agropecuários e aquícolas do Anexo IX, incluída a lista de 116 insumos para fabricação de defensivos agropecuários (Portaria Conjunta MF/CGIBS nº 19/2026) (redução de 60%)', baseLegal: 'LC 214/2025, Art. 138' },
   { codigo: '200040', cst: '200', reducao: 30, descricao: 'Profissionais liberais submetidos a fiscalização de conselho (redução de 30%)', baseLegal: 'LC 214/2025, Art. 140' },
   { codigo: '510001', cst: '510', reducao: 0, descricao: 'Diferimento (regra própria; o motor local não apura o diferimento)', baseLegal: 'LC 214/2025' }
 ];
